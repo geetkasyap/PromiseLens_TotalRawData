@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promiselens.org/schema/v1.0/input.schema.json",
+  "title": "PromiseLens Input Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "current_user_id",
+    "participants",
+    "timezone",
+    "channel",
+    "messages",
+    "existing_commitments"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "current_user_id": { "type": "string", "minLength": 1 },
+    "participants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" }
+        }
+      }
+    },
+    "timezone": { "type": "string", "minLength": 1 },
+    "channel": {
+      "type": "string",
+      "enum": ["chat", "email", "teams", "whatsapp", "slack", "sms"]
+    },
+    "scheduling_policy": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "speaker_id", "timestamp", "text"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "speaker_id": { "type": "string", "minLength": 1 },
+          "timestamp": { "type": "string", "minLength": 10 },
+          "reply_to": { "type": ["string", "null"] },
+          "channel": {
+            "type": "string",
+            "enum": ["chat", "email", "teams", "whatsapp", "slack", "sms"]
+          },
+          "quoted_text": { "type": ["string", "null"] },
+          "edited": { "type": "boolean" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "existing_commitments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner_id",
+          "recipient_ids",
+          "task",
+          "commitment_type",
+          "state",
+          "due",
+          "conditions"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "owner_id": { "type": "string", "minLength": 1 },
+          "recipient_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "task": { "type": "string", "minLength": 2, "maxLength": 200 },
+          "commitment_type": {
+            "type": "string",
+            "enum": ["FIRM", "CONDITIONAL", "TENTATIVE"]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "CONDITIONAL",
+              "PROPOSED_UPDATE",
+              "BLOCKED",
+              "CLAIMED_COMPLETE",
+              "COMPLETED",
+              "CANCELLED",
+              "DELEGATION_PROPOSED",
+              "DELEGATED"
+            ]
+          },
+          "due": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "datetime", "date", "window", "expression", "timezone"],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "EXACT",
+                  "DATE_ONLY",
+                  "TIME_WINDOW",
+                  "RELATIVE_EVENT",
+                  "UNSPECIFIED",
+                  "AMBIGUOUS"
+                ]
+              },
+              "datetime": { "type": ["string", "null"] },
+              "date": { "type": ["string", "null"] },
+              "window": { "type": ["string", "null"] },
+              "expression": { "type": ["string", "null"] },
+              "timezone": { "type": ["string", "null"] }
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "source_channel": { "type": "string" }
+        }
+      }
+    },
+    "trusted_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "commitment_id", "detail"],
+        "properties": {
+          "type": { "type": "string" },
+          "commitment_id": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    }
+  }
+}

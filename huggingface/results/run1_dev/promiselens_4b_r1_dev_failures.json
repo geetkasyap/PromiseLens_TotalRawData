@@ -1,0 +1,350 @@
+{
+  "total_gold_rows": 360,
+  "failure_counts": {
+    "schema_validation_error": 31,
+    "temporal_error": 28,
+    "invalid_json": 21,
+    "review_required_error": 20,
+    "excessive_reminder_negative": 18,
+    "conditionality_or_tentative_error": 18,
+    "condition_extraction_error": 13,
+    "missed_commitment": 11,
+    "state_error": 11,
+    "lifecycle_or_operation_error": 6,
+    "owner_confusion": 2,
+    "evidence_id_mismatch": 1
+  },
+  "failures_by_language": {
+    "ar-en": {
+      "excessive_reminder_negative": 5,
+      "temporal_error": 2,
+      "conditionality_or_tentative_error": 2,
+      "state_error": 2,
+      "condition_extraction_error": 2,
+      "invalid_json": 2,
+      "review_required_error": 1,
+      "schema_validation_error": 1,
+      "lifecycle_or_operation_error": 1
+    },
+    "en": {
+      "schema_validation_error": 8,
+      "review_required_error": 6,
+      "missed_commitment": 5,
+      "invalid_json": 4,
+      "temporal_error": 1,
+      "evidence_id_mismatch": 1,
+      "conditionality_or_tentative_error": 1,
+      "excessive_reminder_negative": 1
+    },
+    "es-en": {
+      "excessive_reminder_negative": 1,
+      "invalid_json": 1,
+      "review_required_error": 1,
+      "condition_extraction_error": 1,
+      "temporal_error": 1,
+      "conditionality_or_tentative_error": 1
+    },
+    "hi-en": {
+      "review_required_error": 6,
+      "temporal_error": 5,
+      "schema_validation_error": 5,
+      "invalid_json": 4,
+      "excessive_reminder_negative": 3,
+      "missed_commitment": 1,
+      "conditionality_or_tentative_error": 1
+    },
+    "kn-en": {
+      "temporal_error": 4,
+      "invalid_json": 3,
+      "schema_validation_error": 3,
+      "conditionality_or_tentative_error": 3,
+      "state_error": 3,
+      "condition_extraction_error": 3,
+      "missed_commitment": 2,
+      "excessive_reminder_negative": 2,
+      "lifecycle_or_operation_error": 1
+    },
+    "ml-en": {
+      "temporal_error": 4,
+      "conditionality_or_tentative_error": 4,
+      "schema_validation_error": 4,
+      "review_required_error": 3,
+      "state_error": 2,
+      "condition_extraction_error": 2,
+      "missed_commitment": 2,
+      "invalid_json": 2,
+      "lifecycle_or_operation_error": 1,
+      "excessive_reminder_negative": 1
+    },
+    "multi": {
+      "schema_validation_error": 3,
+      "excessive_reminder_negative": 2,
+      "invalid_json": 2,
+      "lifecycle_or_operation_error": 1
+    },
+    "ta-en": {
+      "temporal_error": 7,
+      "conditionality_or_tentative_error": 2,
+      "condition_extraction_error": 2,
+      "invalid_json": 1,
+      "excessive_reminder_negative": 1,
+      "schema_validation_error": 1,
+      "review_required_error": 1,
+      "state_error": 1
+    },
+    "te-en": {
+      "schema_validation_error": 6,
+      "conditionality_or_tentative_error": 4,
+      "temporal_error": 4,
+      "state_error": 3,
+      "condition_extraction_error": 3,
+      "review_required_error": 2,
+      "invalid_json": 2,
+      "lifecycle_or_operation_error": 2,
+      "owner_confusion": 2,
+      "excessive_reminder_negative": 2,
+      "missed_commitment": 1
+    }
+  },
+  "sample_examples": {
+    "invalid_json": [
+      {
+        "id": "dev_00001",
+        "lang": "kn-en",
+        "detail": "non_raw_json_or_fence"
+      },
+      {
+        "id": "dev_00010",
+        "lang": "es-en",
+        "detail": "non_raw_json_or_fence"
+      },
+      {
+        "id": "dev_00018",
+        "lang": "ta-en",
+        "detail": "non_raw_json_or_fence"
+      },
+      {
+        "id": "dev_00054",
+        "lang": "en",
+        "detail": "non_raw_json_or_fence"
+      }
+    ],
+    "excessive_reminder_negative": [
+      {
+        "id": "dev_00003",
+        "lang": "es-en",
+        "detail": "subcat=question predicted CREATE"
+      },
+      {
+        "id": "dev_00004",
+        "lang": "hi-en",
+        "detail": "subcat=suggestion predicted CREATE"
+      },
+      {
+        "id": "dev_00008",
+        "lang": "ar-en",
+        "detail": "subcat=sarcasm predicted CREATE"
+      },
+      {
+        "id": "dev_00027",
+        "lang": "ar-en",
+        "detail": "subcat=sarcasm predicted CREATE"
+      }
+    ],
+    "review_required_error": [
+      {
+        "id": "dev_00011",
+        "lang": "en",
+        "detail": "pred=False gold=True"
+      },
+      {
+        "id": "dev_00023",
+        "lang": "hi-en",
+        "detail": "pred=False gold=True"
+      },
+      {
+        "id": "dev_00037b",
+        "lang": "hi-en",
+        "detail": "pred=False gold=True"
+      },
+      {
+        "id": "dev_00040b",
+        "lang": "ml-en",
+        "detail": "pred=False gold=True"
+      }
+    ],
+    "temporal_error": [
+      {
+        "id": "dev_00014",
+        "lang": "kn-en",
+        "detail": "pred={'kind': 'UNSPECIFIED', 'datetime': None, 'date': None, 'window': None, 'expression': 'ivathu sanje', 'timezone': 'Asia/Kolkata'} gold={'kind': 'TIME_WINDOW', 'datetime': None, 'date': '2026-12-19', 'window': 'evening', 'expression': 'ivathu sanje', 'timezone': 'Asia/Kolkata'}"
+      },
+      {
+        "id": "dev_00022",
+        "lang": "hi-en",
+        "detail": "pred={'kind': 'EXACT', 'datetime': '2026-12-31T19:00:00+05:30', 'date': '2026-12-31', 'window': None, 'expression': '7 PM tak', 'timezone': 'Asia/Kolkata'} gold={'kind': 'EXACT', 'datetime': '2026-12-30T19:00:00+05:30', 'date': '2026-12-30', 'window': None, 'expression': '7 PM tak', 'timezone': 'Asia/Kolkata'}"
+      },
+      {
+        "id": "dev_00023",
+        "lang": "hi-en",
+        "detail": "pred={'kind': 'DATE_ONLY', 'datetime': None, 'date': '2026-12-20', 'window': None, 'expression': 'kal', 'timezone': 'Asia/Kolkata'} gold={'kind': 'AMBIGUOUS', 'datetime': None, 'date': None, 'window': None, 'expression': 'kal', 'timezone': 'Asia/Kolkata'}"
+      },
+      {
+        "id": "dev_00024",
+        "lang": "ar-en",
+        "detail": "pred={'kind': 'DATE_ONLY', 'datetime': None, 'date': '2026-12-21', 'window': None, 'expression': 'ba3d el client call', 'timezone': 'Asia/Riyadh'} gold={'kind': 'RELATIVE_EVENT', 'datetime': None, 'date': None, 'window': None, 'expression': 'ba3d el client call', 'timezone': 'Asia/Riyadh'}"
+      }
+    ],
+    "schema_validation_error": [
+      {
+        "id": "dev_00025",
+        "lang": "hi-en",
+        "detail": "events[0].due keys mismatch: got ['date', 'datetime', 'expression', 'kind', 'window']"
+      },
+      {
+        "id": "dev_00029",
+        "lang": "te-en",
+        "detail": "events[0].due keys mismatch: got ['date', 'datetime', 'expression', 'kind', 'window']"
+      },
+      {
+        "id": "dev_00050",
+        "lang": "kn-en",
+        "detail": "events[0].due.window invalid: '11:00-12:00'"
+      },
+      {
+        "id": "dev_00060",
+        "lang": "multi",
+        "detail": "events[0].due.window invalid: 'this evening'"
+      }
+    ],
+    "conditionality_or_tentative_error": [
+      {
+        "id": "dev_00028",
+        "lang": "ta-en",
+        "detail": "pred=CONDITIONAL gold=FIRM"
+      },
+      {
+        "id": "dev_00037b",
+        "lang": "hi-en",
+        "detail": "pred=FIRM gold=TENTATIVE"
+      },
+      {
+        "id": "dev_00040b",
+        "lang": "ml-en",
+        "detail": "pred=FIRM gold=TENTATIVE"
+      },
+      {
+        "id": "dev_00056b",
+        "lang": "kn-en",
+        "detail": "pred=FIRM gold=CONDITIONAL"
+      }
+    ],
+    "missed_commitment": [
+      {
+        "id": "dev_00031b",
+        "lang": "hi-en",
+        "detail": "subcat=firm_vs_tentative gold=CREATE"
+      },
+      {
+        "id": "dev_00052",
+        "lang": "en",
+        "detail": "subcat=short_reply gold=CREATE"
+      },
+      {
+        "id": "dev_00063",
+        "lang": "en",
+        "detail": "subcat=other_owner gold=CREATE"
+      },
+      {
+        "id": "dev_00077",
+        "lang": "en",
+        "detail": "subcat=other_owner gold=CREATE"
+      }
+    ],
+    "lifecycle_or_operation_error": [
+      {
+        "id": "dev_00049",
+        "lang": "multi",
+        "detail": "pred=MARK_CLAIMED_COMPLETE gold=CONFIRM_COMPLETE"
+      },
+      {
+        "id": "dev_00091",
+        "lang": "te-en",
+        "detail": "pred=UPDATE gold=PROPOSE_UPDATE"
+      },
+      {
+        "id": "dev_00121",
+        "lang": "ar-en",
+        "detail": "pred=MARK_CLAIMED_COMPLETE gold=CONFIRM_COMPLETE"
+      },
+      {
+        "id": "dev_00139",
+        "lang": "kn-en",
+        "detail": "pred=MARK_CLAIMED_COMPLETE gold=CONFIRM_COMPLETE"
+      }
+    ],
+    "state_error": [
+      {
+        "id": "dev_00056b",
+        "lang": "kn-en",
+        "detail": "pred=PENDING gold=CONDITIONAL"
+      },
+      {
+        "id": "dev_00095b",
+        "lang": "ml-en",
+        "detail": "pred=PENDING gold=CONDITIONAL"
+      },
+      {
+        "id": "dev_00120",
+        "lang": "kn-en",
+        "detail": "pred=PENDING gold=CONDITIONAL"
+      },
+      {
+        "id": "dev_00126",
+        "lang": "te-en",
+        "detail": "pred=CONDITIONAL gold=PENDING"
+      }
+    ],
+    "condition_extraction_error": [
+      {
+        "id": "dev_00056b",
+        "lang": "kn-en",
+        "detail": "pred=[] gold=['the build passes QA']"
+      },
+      {
+        "id": "dev_00095b",
+        "lang": "ml-en",
+        "detail": "pred=[] gold=['legal signs off on the clause']"
+      },
+      {
+        "id": "dev_00120",
+        "lang": "kn-en",
+        "detail": "pred=[] gold=['legal signs off on the clause']"
+      },
+      {
+        "id": "dev_00126",
+        "lang": "te-en",
+        "detail": "pred=['The partner contract is ready'] gold=[]"
+      }
+    ],
+    "evidence_id_mismatch": [
+      {
+        "id": "dev_00104",
+        "lang": "en",
+        "detail": "pred=['m2'] gold=['m1', 'm2']"
+      }
+    ],
+    "owner_confusion": [
+      {
+        "id": "dev_00169",
+        "lang": "te-en",
+        "detail": "pred=u1 gold=u3"
+      },
+      {
+        "id": "dev_00323",
+        "lang": "te-en",
+        "detail": "pred=u2 gold=u3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "splits": {
+    "train_v2_2000": {
+      "file": "data\\train_v2_2000.jsonl",
+      "num_rows": 2000,
+      "unique_families": 1813,
+      "positive_rows": 1381,
+      "negative_rows": 619,
+      "positive_share": 0.6905,
+      "exact_conv_duplicates": 0,
+      "error_count": 0,
+      "languages": {
+        "hi-en": 268,
+        "ml-en": 262,
+        "te-en": 257,
+        "kn-en": 257,
+        "ar-en": 250,
+        "ta-en": 217,
+        "multi": 196,
+        "es-en": 159,
+        "en": 134
+      },
+      "scripts": {
+        "Latin": 293,
+        "Latin+Devanagari": 268,
+        "Latin+Malayalam": 262,
+        "Latin+Telugu": 257,
+        "Latin+Kannada": 257,
+        "Latin+Arabic": 250,
+        "Latin+Tamil": 217,
+        "Mixed": 196
+      },
+      "categories": {
+        "negative_hard_negative": 559,
+        "lifecycle_dependencies": 475,
+        "conditional_tentative": 464,
+        "temporal_reasoning_ambiguity": 263,
+        "creation_explicit_implicit": 102,
+        "multi_owner_cross_platform": 85,
+        "adversarial_prompt_injection": 52
+      },
+      "operations": {
+        "CREATE": 881,
+        "MARK_CLAIMED_COMPLETE": 92,
+        "CANCEL": 66,
+        "PROPOSE_DELEGATION": 62,
+        "CONFIRM_COMPLETE": 57,
+        "PROPOSE_UPDATE": 53,
+        "CONFIRM_DELEGATION": 52,
+        "UPDATE": 52,
+        "MARK_UNBLOCKED": 44,
+        "MARK_BLOCKED": 40
+      },
+      "avg_input_chars": 532.8,
+      "max_input_chars": 1152,
+      "avg_output_chars": 327.2,
+      "max_output_chars": 874
+    },
+    "dev": {
+      "file": "benchmark\\dev.jsonl",
+      "num_rows": 360,
+      "unique_families": 333,
+      "positive_rows": 281,
+      "negative_rows": 79,
+      "positive_share": 0.7806,
+      "exact_conv_duplicates": 0,
+      "error_count": 0,
+      "languages": {
+        "en": 92,
+        "hi-en": 78,
+        "te-en": 44,
+        "kn-en": 30,
+        "ml-en": 29,
+        "ar-en": 26,
+        "ta-en": 25,
+        "multi": 20,
+        "es-en": 16
+      },
+      "scripts": {
+        "Latin": 108,
+        "Latin+Devanagari": 78,
+        "Latin+Telugu": 44,
+        "Latin+Kannada": 30,
+        "Latin+Malayalam": 29,
+        "Latin+Arabic": 26,
+        "Latin+Tamil": 25,
+        "Mixed": 20
+      },
+      "categories": {
+        "lifecycle_dependencies": 73,
+        "conditional_tentative": 73,
+        "negative_hard_negative": 65,
+        "creation_explicit_implicit": 65,
+        "multi_owner_cross_platform": 35,
+        "temporal_reasoning_ambiguity": 29,
+        "adversarial_prompt_injection": 20
+      },
+      "operations": {
+        "CREATE": 199,
+        "MARK_CLAIMED_COMPLETE": 23,
+        "PROPOSE_UPDATE": 12,
+        "PROPOSE_DELEGATION": 9,
+        "UPDATE": 9,
+        "CONFIRM_COMPLETE": 9,
+        "CONFIRM_DELEGATION": 8,
+        "MARK_UNBLOCKED": 7,
+        "MARK_BLOCKED": 6,
+        "CANCEL": 5
+      },
+      "avg_input_chars": 551.6,
+      "max_input_chars": 1149,
+      "avg_output_chars": 369.4,
+      "max_output_chars": 874
+    },
+    "test": {
+      "file": "benchmark\\test.jsonl",
+      "num_rows": 720,
+      "unique_families": 660,
+      "positive_rows": 562,
+      "negative_rows": 158,
+      "positive_share": 0.7806,
+      "exact_conv_duplicates": 0,
+      "error_count": 0,
+      "languages": {
+        "en": 175,
+        "hi-en": 170,
+        "te-en": 110,
+        "ta-en": 65,
+        "kn-en": 52,
+        "ml-en": 45,
+        "multi": 38,
+        "ar-en": 35,
+        "es-en": 30
+      },
+      "scripts": {
+        "Latin": 205,
+        "Latin+Devanagari": 170,
+        "Latin+Telugu": 110,
+        "Latin+Tamil": 65,
+        "Latin+Kannada": 52,
+        "Latin+Malayalam": 45,
+        "Mixed": 38,
+        "Latin+Arabic": 35
+      },
+      "categories": {
+        "lifecycle_dependencies": 157,
+        "conditional_tentative": 126,
+        "creation_explicit_implicit": 121,
+        "negative_hard_negative": 117,
+        "temporal_reasoning_ambiguity": 106,
+        "multi_owner_cross_platform": 49,
+        "adversarial_prompt_injection": 44
+      },
+      "operations": {
+        "CREATE": 391,
+        "MARK_CLAIMED_COMPLETE": 36,
+        "PROPOSE_DELEGATION": 24,
+        "CONFIRM_DELEGATION": 24,
+        "UPDATE": 21,
+        "CONFIRM_COMPLETE": 20,
+        "PROPOSE_UPDATE": 19,
+        "CANCEL": 18,
+        "MARK_UNBLOCKED": 11,
+        "MARK_BLOCKED": 10
+      },
+      "avg_input_chars": 550.6,
+      "max_input_chars": 1134,
+      "avg_output_chars": 370.9,
+      "max_output_chars": 892
+    },
+    "challenge": {
+      "file": "benchmark\\challenge.jsonl",
+      "num_rows": 160,
+      "unique_families": 146,
+      "positive_rows": 120,
+      "negative_rows": 40,
+      "positive_share": 0.75,
+      "exact_conv_duplicates": 0,
+      "error_count": 0,
+      "languages": {
+        "hi-en": 41,
+        "en": 39,
+        "te-en": 19,
+        "ta-en": 18,
+        "kn-en": 16,
+        "ml-en": 9,
+        "es-en": 7,
+        "multi": 7,
+        "ar-en": 4
+      },
+      "scripts": {
+        "Latin": 46,
+        "Latin+Devanagari": 41,
+        "Latin+Telugu": 19,
+        "Latin+Tamil": 18,
+        "Latin+Kannada": 16,
+        "Latin+Malayalam": 9,
+        "Mixed": 7,
+        "Latin+Arabic": 4
+      },
+      "categories": {
+        "conditional_tentative": 34,
+        "negative_hard_negative": 29,
+        "temporal_reasoning_ambiguity": 29,
+        "lifecycle_dependencies": 26,
+        "multi_owner_cross_platform": 25,
+        "adversarial_prompt_injection": 17
+      },
+      "operations": {
+        "CREATE": 98,
+        "MARK_CLAIMED_COMPLETE": 9,
+        "CANCEL": 5,
+        "MARK_UNBLOCKED": 4,
+        "CONFIRM_COMPLETE": 4,
+        "PROPOSE_UPDATE": 4,
+        "CONFIRM_DELEGATION": 3,
+        "UPDATE": 3,
+        "PROPOSE_DELEGATION": 1
+      },
+      "avg_input_chars": 523.4,
+      "max_input_chars": 1160,
+      "avg_output_chars": 382.4,
+      "max_output_chars": 895
+    }
+  },
+  "leakage": [],
+  "errors": {
+    "train_v2_2000": [],
+    "dev": [],
+    "test": [],
+    "challenge": []
+  }
+}

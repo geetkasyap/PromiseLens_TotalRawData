@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "operations": [
+    "CREATE",
+    "UPDATE",
+    "PROPOSE_UPDATE",
+    "CANCEL",
+    "MARK_CLAIMED_COMPLETE",
+    "CONFIRM_COMPLETE",
+    "MARK_BLOCKED",
+    "MARK_UNBLOCKED",
+    "PROPOSE_DELEGATION",
+    "CONFIRM_DELEGATION"
+  ],
+  "commitment_types": ["FIRM", "CONDITIONAL", "TENTATIVE"],
+  "states": [
+    "PENDING",
+    "CONDITIONAL",
+    "PROPOSED_UPDATE",
+    "BLOCKED",
+    "CLAIMED_COMPLETE",
+    "COMPLETED",
+    "CANCELLED",
+    "DELEGATION_PROPOSED",
+    "DELEGATED"
+  ],
+  "due_kinds": [
+    "EXACT",
+    "DATE_ONLY",
+    "TIME_WINDOW",
+    "RELATIVE_EVENT",
+    "UNSPECIFIED",
+    "AMBIGUOUS"
+  ],
+  "valid_operation_states": {
+    "CREATE": ["PENDING", "CONDITIONAL"],
+    "UPDATE": ["PENDING", "CONDITIONAL"],
+    "PROPOSE_UPDATE": ["PROPOSED_UPDATE"],
+    "CANCEL": ["CANCELLED"],
+    "MARK_CLAIMED_COMPLETE": ["CLAIMED_COMPLETE"],
+    "CONFIRM_COMPLETE": ["COMPLETED"],
+    "MARK_BLOCKED": ["BLOCKED"],
+    "MARK_UNBLOCKED": ["PENDING", "CONDITIONAL"],
+    "PROPOSE_DELEGATION": ["DELEGATION_PROPOSED"],
+    "CONFIRM_DELEGATION": ["DELEGATED"]
+  },
+  "valid_state_transitions": {
+    "PENDING": ["PENDING", "CONDITIONAL", "PROPOSED_UPDATE", "BLOCKED", "CLAIMED_COMPLETE", "COMPLETED", "CANCELLED", "DELEGATION_PROPOSED", "DELEGATED"],
+    "CONDITIONAL": ["PENDING", "CONDITIONAL", "PROPOSED_UPDATE", "BLOCKED", "CLAIMED_COMPLETE", "COMPLETED", "CANCELLED", "DELEGATION_PROPOSED", "DELEGATED"],
+    "PROPOSED_UPDATE": ["PENDING", "CONDITIONAL", "PROPOSED_UPDATE", "CANCELLED"],
+    "BLOCKED": ["PENDING", "CONDITIONAL", "BLOCKED", "CANCELLED", "PROPOSED_UPDATE", "DELEGATION_PROPOSED", "DELEGATED"],
+    "CLAIMED_COMPLETE": ["COMPLETED", "PENDING", "CLAIMED_COMPLETE", "CANCELLED"],
+    "DELEGATION_PROPOSED": ["DELEGATED", "PENDING", "CANCELLED", "DELEGATION_PROPOSED"],
+    "DELEGATED": ["CLAIMED_COMPLETE", "COMPLETED", "CANCELLED", "PENDING", "DELEGATED"],
+    "COMPLETED": [],
+    "CANCELLED": []
+  },
+  "languages": [
+    {"code": "en", "name": "English", "script": "Latin", "target_share": 0.25},
+    {"code": "hi-en", "name": "Hindi/Hinglish", "script": "Latin+Devanagari", "target_share": 0.20},
+    {"code": "te-en", "name": "Telugu/Teluglish", "script": "Latin+Telugu", "target_share": 0.15},
+    {"code": "ta-en", "name": "Tamil/Tanglish", "script": "Latin+Tamil", "target_share": 0.10},
+    {"code": "kn-en", "name": "Kannada/Kanglish", "script": "Latin+Kannada", "target_share": 0.08},
+    {"code": "ml-en", "name": "Malayalam/Manglish", "script": "Latin+Malayalam", "target_share": 0.07},
+    {"code": "es-en", "name": "Spanish/Spanglish", "script": "Latin", "target_share": 0.05},
+    {"code": "ar-en", "name": "Arabic/Arabizi", "script": "Latin+Arabic", "target_share": 0.05},
+    {"code": "multi", "name": "Additional (mr/bn/fr/id/pt)", "script": "Mixed", "target_share": 0.05}
+  ],
+  "scenario_categories": [
+    {"name": "creation_explicit_implicit", "target_share": 0.20},
+    {"name": "negative_hard_negative", "target_share": 0.20},
+    {"name": "temporal_reasoning_ambiguity", "target_share": 0.15},
+    {"name": "conditional_tentative", "target_share": 0.15},
+    {"name": "lifecycle_dependencies", "target_share": 0.15},
+    {"name": "multi_owner_cross_platform", "target_share": 0.10},
+    {"name": "adversarial_prompt_injection", "target_share": 0.05}
+  ]
+}

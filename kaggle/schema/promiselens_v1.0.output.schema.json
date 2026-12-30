@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promiselens.org/schema/v1.0/output.schema.json",
+  "title": "PromiseLens Output Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "events"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "target_commitment_id",
+          "owner_id",
+          "recipient_ids",
+          "task",
+          "commitment_type",
+          "state",
+          "due",
+          "conditions",
+          "evidence_message_ids",
+          "review_required"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "CREATE",
+              "UPDATE",
+              "PROPOSE_UPDATE",
+              "CANCEL",
+              "MARK_CLAIMED_COMPLETE",
+              "CONFIRM_COMPLETE",
+              "MARK_BLOCKED",
+              "MARK_UNBLOCKED",
+              "PROPOSE_DELEGATION",
+              "CONFIRM_DELEGATION"
+            ]
+          },
+          "target_commitment_id": {
+            "type": ["string", "null"]
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipient_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "task": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200
+          },
+          "commitment_type": {
+            "type": "string",
+            "enum": ["FIRM", "CONDITIONAL", "TENTATIVE"]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "CONDITIONAL",
+              "PROPOSED_UPDATE",
+              "BLOCKED",
+              "CLAIMED_COMPLETE",
+              "COMPLETED",
+              "CANCELLED",
+              "DELEGATION_PROPOSED",
+              "DELEGATED"
+            ]
+          },
+          "due": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "datetime", "date", "window", "expression", "timezone"],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "EXACT",
+                  "DATE_ONLY",
+                  "TIME_WINDOW",
+                  "RELATIVE_EVENT",
+                  "UNSPECIFIED",
+                  "AMBIGUOUS"
+                ]
+              },
+              "datetime": { "type": ["string", "null"] },
+              "date": { "type": ["string", "null"] },
+              "window": {
+                "type": ["string", "null"],
+                "enum": [
+                  "morning",
+                  "afternoon",
+                  "evening",
+                  "night",
+                  "after_lunch",
+                  "eod",
+                  "eow",
+                  null
+                ]
+              },
+              "expression": { "type": ["string", "null"] },
+              "timezone": { "type": ["string", "null"] }
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "evidence_message_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "review_required": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
